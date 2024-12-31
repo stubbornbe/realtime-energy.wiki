@@ -52,7 +52,12 @@ Presuming we have the communication part up and running, it's time to set up our
 
 ## Configure the script
 
+Open /usr/share/tellerpoller/tellerpoller.py in your favorite editor and set the serialport variable to the correct port:
 
+    vi /usr/share/tellerpoller/tellerpoller.py
+
+\# Change your serial port here:
+serialport = '/dev/ttyUSB0'
 
 
 
