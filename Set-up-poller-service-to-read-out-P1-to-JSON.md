@@ -57,7 +57,12 @@ Open /usr/share/tellerpoller/tellerpoller.py in your favorite editor and set the
     vi /usr/share/tellerpoller/tellerpoller.py
 
 `# Change your serial port here:`
+
 `serialport = '/dev/ttyUSB0'`
+
+The script is ready to run now, you can test it by running this command:
+    python3 /usr/share/tellerpoller/tellerpoller.py
+You can stop the script with ctrl+c, if everything worked out, a tellerdata.json should be present in your current directory now.
 
 
 
