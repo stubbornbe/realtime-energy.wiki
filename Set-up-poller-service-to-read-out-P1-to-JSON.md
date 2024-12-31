@@ -6,8 +6,8 @@ The folder I'll be using for my poller application is /usr/share/tellerpoller/
 ## Install necessary packages
 
 To get the poller running, we'll need Python3, some additional modules and systemd (but thats already in place)
-apt-get update
-apt-get install python3-serial python3-crcmod python3-json
+`apt-get update`
+`apt-get install python3-serial python3-crcmod python3-tabulate`
 
 ## Put files in place
 
@@ -21,5 +21,18 @@ Put the contents of the [tellerpoller folder](https://github.com/stubbornbe/real
 `tellerdata.json  tellerpoller.py`
 
 ## Make serial port accessible
+
+If you're using VMware like me, you can map the hardware from host to guest by editing the Guest machine.
+I'm using a P1 to USB cable, so I added an USB controller to my guest machine and mapped the device:
+
+![image](https://github.com/user-attachments/assets/3faf15bf-31c9-4dcb-bfb7-ee5db920d943)
+
+Check if a serial device is found after linking:
+`grep -i 'tty' /var/log/dmesg`
+
+![image](https://github.com/user-attachments/assets/f888cebe-e403-4945-8ef5-febffdb0505a)
+
+You should find some messages indicating what device to use.
+
 
 chmod o+rw /dev/ttyUSB0
