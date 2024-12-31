@@ -25,11 +25,9 @@ Open /usr/share/sunnypoller/config.php in your favorite editor and set the $host
 
     vi /usr/share/sunnypoller/config.php
 
-/***********TO CONFIGURE************/
 $hostname="https://<YOUR HOSTNAME OR IP>";
 $pw="<YOUR SMA USER PASSWORD>";
 $sunnyTokenPath=".";
-/***********END TO CONFIGURE************/
 
 The script is ready to run now, you can test it by entering the sunnypoller dir and running this php command:
 
