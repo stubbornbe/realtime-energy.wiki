@@ -103,4 +103,12 @@ And put this data in:
 
     systemctl status tellerpoller.service
 
-If you're all green, the pollerservice is running now
+If you're all green, the pollerservice is running now:
+
+![image](https://github.com/user-attachments/assets/06e98e7f-2256-4915-9165-b39d0ae08754)
+
+The poller will automatically start on boot and auto restart if it's stuck. You should see new values appear every second in /usr/share/tellerpoller/tellerdata.json:
+
+    tail -f /usr/share/tellerpoller/tellerdata.json
+
+We're done here
