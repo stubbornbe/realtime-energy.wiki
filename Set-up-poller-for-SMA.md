@@ -1,4 +1,4 @@
-#Info
+# Intro
 
 The SMA poller code is php based, for this wiki I'll install the script in the /usr/share/sunnypoller directory.
 
