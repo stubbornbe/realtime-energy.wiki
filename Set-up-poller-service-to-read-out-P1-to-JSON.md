@@ -6,6 +6,8 @@ The folder I'll be using for my poller application is /usr/share/tellerpoller/
 ## Install necessary packages
 
 To get the poller running, we'll need Python3, some additional modules and systemd (but thats already in place)
+
+
     `apt update`
     `apt install python3-serial python3-crcmod python3-tabulate setserial`
 
