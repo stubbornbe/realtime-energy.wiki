@@ -12,8 +12,6 @@ To get the poller running, we'll need Python3, some additional modules and syste
 
 ## Put files in place
 
-Log in on your Linux with sufficient permissions.
-
 Create the target directory for the tellerpoller:
 
     mkdir /usr/share/tellerpoller/
