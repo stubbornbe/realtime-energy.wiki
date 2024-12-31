@@ -36,8 +36,55 @@ The script is ready to run now, you can test it by entering the sunnypoller dir 
 
 If you get no error and the sunnydata.json file is updated, the pollerscript is ready for action
 
-## Set up a serivce with systemd
+## Set up serivces with systemd
 ### Add the system.service file:
 
+    touch /etc/systemd/system/sunnypoller.service
+    vi /etc/systemd/system/sunnypoller.service
 
+And put this data in:
 
+    [Unit]
+    Description=Polls Sunnyboy values
+    After=network.target
+    
+    [Service]
+    User=root
+    Group=www-data
+    WorkingDirectory=/usr/share/sunnypoller/
+    ExecStart=/usr/bin/php getSunnyboyStats.php
+
+### Add the system.timer file:
+
+    touch /etc/systemd/system/sunnypoller.timer 
+    vi /etc/systemd/system/sunnypoller.timer 
+
+And put this data in:
+
+    [Unit]
+    Description="Run sunnypoller.service every 5 seconds"
+    
+    [Timer]
+    OnBootSec=1min
+    OnUnitActiveSec=1s
+    Unit=sunnypoller.service
+    
+    [Install]
+    WantedBy=multi-user.target
+
+## Activate and start:
+
+    systemctl daemon-reload
+    systemctl enable sunnypoller.timer
+    systemctl start sunnypoller.timer
+
+## Verify if it works:
+systemctl status sunnypoller.timer
+
+![image](https://github.com/user-attachments/assets/3ca61318-fc15-401d-8d93-9321fec7e929)
+
+The poller will automatically start on boot and auto restart if it's stuck. You should see new values appear every 5 seconds in /usr/share/sunnypoller/sunnydata.json:
+
+    tail -f /usr/share/sunnypoller/sunnydata.json
+
+We're done here
