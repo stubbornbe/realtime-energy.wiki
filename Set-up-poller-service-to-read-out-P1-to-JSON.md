@@ -42,11 +42,17 @@ Make the chosen serial accessible to users:
 
     chmod o+rw /dev/ttyUSB0
 
-You should be able to dump data from the meter with this command:
+You should be able to dump data from the meter with this command ( And stop it by pressing ctrl+] ):
 
     python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --xonxoff
 
 If it fails check if you're selecting the correct serial ports and check with supplier of your meter what serial settings should be used, although I think all P1 ports use the same baud and stop bits.
+
+Presuming we have the communication part up and running, it's time to set up our script and service.
+
+## Configure the script
+
+
 
 
 
