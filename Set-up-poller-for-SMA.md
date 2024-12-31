@@ -19,14 +19,14 @@ Put the contents of the [sunnypoller](https://github.com/stubbornbe/realtime-ene
     ls /usr/share/sunnypoller/
     config.php  getSunnyboyStats.php  sunnydata.json  sunnyToken.txt
 
-++ Configure the poller script
+## Configure the poller script
 
 Open /usr/share/sunnypoller/config.php in your favorite editor and set the $hostname, $pw and $sunnyTokenPath:
 
     vi /usr/share/sunnypoller/config.php
 
-$hostname="https://<YOUR HOSTNAME OR IP>";--
-$pw="<YOUR SMA USER PASSWORD>";--
+$hostname="https://<YOUR HOSTNAME OR IP>";__
+$pw="<YOUR SMA USER PASSWORD>";__
 $sunnyTokenPath=".";
 
 The script is ready to run now, you can test it by entering the sunnypoller dir and running this php command:
@@ -36,8 +36,8 @@ The script is ready to run now, you can test it by entering the sunnypoller dir 
 
 If you get no error and the sunnydata.json file is updated, the pollerscript is ready for action
 
-++ Set up a serivce with systemd
-+++ Add the system.service file:
+## Set up a serivce with systemd
+### Add the system.service file:
 
 
 
