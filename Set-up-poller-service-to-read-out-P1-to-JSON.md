@@ -7,8 +7,8 @@ The folder I'll be using for my poller application is /usr/share/tellerpoller/
 
 To get the poller running, we'll need Python3, some additional modules and systemd (but thats already in place)
 
-    `apt update`
-    `apt install python3-serial python3-crcmod python3-tabulate setserial`
+    apt update
+    apt install python3-serial python3-crcmod python3-tabulate setserial
 
 ## Put files in place
 
@@ -16,12 +16,12 @@ Log in on your Linux with sufficient permissions.
 
 Create the target directory for the tellerpoller:
 
-    `mkdir /usr/share/tellerpoller/`
+    mkdir /usr/share/tellerpoller/
 
 Put the contents of the [tellerpoller folder](https://github.com/stubbornbe/realtime-energy/tree/main/tellerpoller) in the folder, it should look like this now:
 
-    `ls /usr/share/tellerpoller/`
-    `tellerdata.json  tellerpoller.py`
+    ls /usr/share/tellerpoller/
+    tellerdata.json  tellerpoller.py
 
 ## Make serial port accessible
 
@@ -32,7 +32,7 @@ I'm using a P1 to USB cable, so I added an USB controller to my guest machine an
 
 Check if a serial device is found after linking:
 
-    `grep -i 'tty' /var/log/dmesg`
+    grep -i 'tty' /var/log/dmesg
 
 ![image](https://github.com/user-attachments/assets/f888cebe-e403-4945-8ef5-febffdb0505a)
 
@@ -40,11 +40,11 @@ You should find some messages indicating what device to use.
 
 Make the chosen serial accessible to users:
 
-    `chmod o+rw /dev/ttyUSB0`
+    chmod o+rw /dev/ttyUSB0
 
 You should be able to dump data from the meter with this command:
 
-    `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --xonxoff`
+    python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --xonxoff
 
 If it fails check if you're selecting the correct serial ports and check with supplier of your meter what serial settings should be used, although I think all P1 ports use the same baud and stop bits.
 
