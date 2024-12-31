@@ -75,6 +75,8 @@ The poller script is ready for action, lets link that to a service now.
     touch /etc/systemd/system/tellerpoller.service
     vi /etc/systemd/system/tellerpoller.service
 
+And put this data in:
+
     [Unit]
     Description=Keeps the python teller poller alive
     After=network.target
