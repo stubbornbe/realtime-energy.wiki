@@ -58,7 +58,7 @@ Open /usr/share/tellerpoller/tellerpoller.py in your favorite editor and set the
 
 \# Change your serial port here:
 
-serialport = '/dev/ttyUSB0'
+`serialport = '/dev/ttyUSB0''
 
 
 
