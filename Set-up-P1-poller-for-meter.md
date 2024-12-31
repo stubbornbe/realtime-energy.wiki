@@ -1,4 +1,4 @@
-# Set up poller service to read out P1 to JSON
+# Intro
 
 The setup described is done on a VMware based Debian 12.8 Linux.
 The folder I'll be using for my poller application is /usr/share/tellerpoller/
