@@ -50,7 +50,7 @@ If it fails check if you're selecting the correct serial ports and check with su
 
 Presuming we have the communication part up and running, it's time to set up our script and service.
 
-## Configure the script
+## Configure the poller script
 
 Open /usr/share/tellerpoller/tellerpoller.py in your favorite editor and set the serialport variable to the correct port:
 
@@ -64,7 +64,41 @@ The script is ready to run now, you can test it by running this command:
 
     python3 /usr/share/tellerpoller/tellerpoller.py
 
-You can stop the script with ctrl+c, if everything worked out, a tellerdata.json should be present in your current directory now.
+You can stop the script with ctrl+c, if everything worked out, a tellerdata.json should be present in your current directory now. You can remove the testfile afterwards with rm tellerdata.json.
 
+The poller script is ready for action, lets link that to a service now.
 
+## Set up a serivce with systemd
 
+### Add the system.service file:
+
+    touch /etc/systemd/system/tellerpoller.service
+    vi /etc/systemd/system/tellerpoller.service
+
+    [Unit]
+    Description=Keeps the python teller poller alive
+    After=network.target
+    
+    [Service]
+    Type=simple
+    User=root
+    Group=root
+    WorkingDirectory=/usr/share/tellerpoller/
+    ExecStart=/usr/bin/python3 /usr/share/tellerpoller/tellerpoller.py
+    Restart=always
+    RestartSec=30
+    
+    [Install]
+    WantedBy=multi-user.target
+
+### Activate and start:
+
+    systemctl daemon-reload
+    systemctl enable tellerpoller.service
+    systemctl start tellerpoller.service
+
+### Verify if it works:
+
+    systemctl status tellerpoller.service
+
+If you're all green, the pollerservice is running now
