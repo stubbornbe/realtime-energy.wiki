@@ -6,8 +6,8 @@ The folder I'll be using for my poller application is /usr/share/tellerpoller/
 ## Install necessary packages
 
 To get the poller running, we'll need Python3, some additional modules and systemd (but thats already in place)
-`apt-get update`
-`apt-get install python3-serial python3-crcmod python3-tabulate`
+`apt update`
+`apt install python3-serial python3-crcmod python3-tabulate setserial`
 
 ## Put files in place
 
@@ -34,5 +34,13 @@ Check if a serial device is found after linking:
 
 You should find some messages indicating what device to use.
 
+Make the chosen serial accessible to users:
+`chmod o+rw /dev/ttyUSB0`
 
-chmod o+rw /dev/ttyUSB0
+You should be able to dump data from the meter with this command:
+`python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --xonxoff`
+
+If it fails check if you're selecting the correct serial ports and check with supplier of your meter what serial settings should be used, although I think all P1 ports use the same baud and stop bits.
+
+
+
