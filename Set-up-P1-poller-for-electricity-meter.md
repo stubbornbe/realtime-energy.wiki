@@ -3,7 +3,7 @@
 The setup described is done on a VMware based Debian 12.8 Linux.
 The folder I'll be using for my poller application is /usr/share/tellerpoller/
 
-## Install necessary packages
+## Install packages
 
 To get the poller running, we'll need Python3, some additional modules and systemd (but thats already in place)
 
