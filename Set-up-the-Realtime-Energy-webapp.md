@@ -8,7 +8,7 @@ Put the contents of the [realtime-energy folder](https://github.com/stubbornbe/r
 
 ## Configure the webpage
 
-Op the config.php file in you favorite editor and set up the $url, $title, $lang, $path_to_SMA_json and $path_to_EnergyMeter_json variables to fit your configuration:
+Op the config.php file in your favorite editor and set up the $url, $title, $lang, $path_to_SMA_json and $path_to_EnergyMeter_json variables to fit your configuration:
 
     $url="http://energy.daxus.local";
     $title="Realtime energy viewer";
