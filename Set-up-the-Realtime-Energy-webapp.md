@@ -1,6 +1,6 @@
 # Intro
 
-If you have successfully set up the [services to dump your electrical meter data](https://github.com/stubbornbe/realtime-energy/wiki/Set-up-P1-poller-for-electricity-meter) and [SMA data](https://github.com/stubbornbe/realtime-energy/wiki/Set-up-poller-for-SMA) to json, the setup of the webapp is plain and simple.
+If you have successfully set up the [services to dump your electrical meter data](https://github.com/stubbornbe/realtime-energy/wiki/Set-up-P1-poller-for-electricity-meter) and [SMA data](https://github.com/stubbornbe/realtime-energy/wiki/Set-up-poller-for-SMA) to json, the setup of the webapp is pretty straightforward.
 
 ## Put files in place
 
